@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sebastian Rivas Jimenez | Portafolio</title>
+  <meta name="description" content="Portafolio de Sebastian Rivas Jimenez, Ingeniero Multimedia: videojuegos, experiencias multimedia, realidad virtual y mixta, modelado y animación 3D.">
+
+  <!-- Tipografías: VT323 (terminal) e IBM Plex Mono (texto largo) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=VT323&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/terminal.css">
+  <link rel="stylesheet" href="css/secciones.css">
+</head>
+<body>
+
+  <!-- Iconos reutilizables (carpeta y archivo). Se usan con <use href="#i-carpeta"> -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-carpeta" viewBox="0 0 16 16">
+      <path d="M1 3h5l1.5 1.5H15V13H1z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter"/>
+      <path d="M1 6.5h14" stroke="currentColor" stroke-width="1.6"/>
+    </symbol>
+    <symbol id="i-archivo" viewBox="0 0 16 16">
+      <path d="M3 1h7l3 3v11H3z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="miter"/>
+      <path d="M10 1v3h3M5.5 7.5h5M5.5 10h5M5.5 12.5h3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+    </symbol>
+    <symbol id="i-flecha" viewBox="0 0 24 24">
+      <path d="M4 8l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+    </symbol>
+  </svg>
+
+  <!-- Capa de efecto CRT (líneas de escaneo + viñeta) -->
+  <div class="crt" aria-hidden="true"></div>
+
+  <!-- ============ BARRA SUPERIOR ============ -->
+  <header class="barra-superior">
+    <nav class="tabs" aria-label="Navegación principal">
+      <a class="tab tab--inicio" href="#inicio">Inicio</a>
+      <div class="tabs-derecha">
+        <a class="tab" href="#proyectos">Proyectos</a>
+        <a class="tab" href="#sobre-mi">Sobre mí</a>
+        <a class="tab" href="#contactos">Contactos</a>
+        <a class="tab" href="#menu">Menú</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+
+    <!-- ============ INICIO ============ -->
+    <section id="inicio" class="pantalla">
+      <div class="marco inicio">
+        <div class="inicio__texto">
+          <p class="inicio__prompt">&gt; C:\USUARIOS\SEBASTIAN&gt; iniciar.exe</p>
+          <h1 class="inicio__nombre">
+            Sebastian
+            <span class="inicio__apellido">Rivas Jimenez</span>
+          </h1>
+          <p class="inicio__lema cursor">“Construyendo soluciones creativas”</p>
+        </div>
+
+        <div class="inicio__lado">
+          <figure class="foto">
+            <!-- Cambia el archivo por tu foto o logo: assets/img/foto.jpg -->
+            <img src="assets/img/foto.svg" alt="Foto de Sebastian Rivas Jimenez" width="340" height="340">
+            <figcaption>[ IMG_001 ]</figcaption>
+          </figure>
+          <p class="inicio__rol brillo">Ingeniero Multimedia.</p>
+          <p class="inicio__frase">“Desarrollo de experiencias multimedia, videojuegos, web, modelado y animaciones 3D”</p>
+        </div>
+
+        <a class="flecha" href="#menu" aria-label="Ir al menú">
+          <svg class="icono"><use href="#i-flecha"/></svg>
+        </a>
+      </div>
+    </section>
+
+    <!-- ============ MENÚ (estilo Pip-Boy) ============ -->
+    <section id="menu" class="pantalla">
+      <div class="marco">
+        <div class="pip-cabecera">
+          <span class="activo">Menú</span>
+          <span>Selecciona un destino</span>
+        </div>
+
+        <div class="pip pip--menu">
+          <ul class="pip-lista">
+            <li class="pip-item">
+              <a class="pip-opcion" href="#proyectos">
+                <svg class="icono"><use href="#i-carpeta"/></svg>
+                <span>Proyectos</span>
+                <span class="pip-valor">08</span>
+              </a>
+              <div class="pip-desc">
+                <svg class="pip-desc__icono"><use href="#i-carpeta"/></svg>
+                <p>Videojuegos, experiencias multimedia, realidad virtual y mixta, modelado y animación 3D.</p>
+              </div>
+            </li>
+            <li class="pip-item">
+              <a class="pip-opcion" href="#sobre-mi">
+                <svg class="icono"><use href="#i-archivo"/></svg>
+                <span>Sobre mí</span>
+                <span class="pip-valor">01</span>
+              </a>
+              <div class="pip-desc">
+                <svg class="pip-desc__icono"><use href="#i-archivo"/></svg>
+                <p>Quién soy, mi formación y las habilidades y herramientas con las que trabajo.</p>
+              </div>
+            </li>
+            <li class="pip-item">
+              <a class="pip-opcion" href="#contactos">
+                <svg class="icono"><use href="#i-archivo"/></svg>
+                <span>Contactos</span>
+                <span class="pip-valor">04</span>
+              </a>
+              <div class="pip-desc">
+                <svg class="pip-desc__icono"><use href="#i-archivo"/></svg>
+                <p>Correo, LinkedIn, GitHub y otros canales para hablar de un proyecto.</p>
+              </div>
+            </li>
+            <li class="pip-item">
+              <a class="pip-opcion" href="#inicio">
+                <svg class="icono"><use href="#i-carpeta"/></svg>
+                <span>Inicio</span>
+                <span class="pip-valor">--</span>
+              </a>
+              <div class="pip-desc">
+                <svg class="pip-desc__icono"><use href="#i-carpeta"/></svg>
+                <p>Volver a la pantalla de inicio.</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROYECTOS ============ -->
+    <section id="proyectos" class="pantalla">
+      <div class="marco">
+        <h2 class="titulo-seccion">&gt; Proyectos</h2>
+
+        <!-- Pestañas sin JavaScript: radios ocultos + etiquetas -->
+        <div class="inventario">
+          <input class="sr-only" type="radio" name="categoria" id="cat-juegos" checked>
+          <input class="sr-only" type="radio" name="categoria" id="cat-multimedia">
+          <input class="sr-only" type="radio" name="categoria" id="cat-vr">
+          <input class="sr-only" type="radio" name="categoria" id="cat-3d">
+
+          <div class="cat-tabs">
+            <label for="cat-juegos">Videojuegos</label>
+            <label for="cat-multimedia">Multimedia</label>
+            <label for="cat-vr">VR / MR</label>
+            <label for="cat-3d">Modelado 3D</label>
+          </div>
+
+          <div class="cat-paneles">
+
+            <!-- ---- Videojuegos ---- -->
+            <div class="cat-panel" id="panel-juegos">
+              <div class="pip pip--proyectos">
+                <ul class="pip-lista">
+                  <li class="pip-item">
+                    <a class="pip-opcion" href="#panel-juegos">
+                      <svg class="icono"><use href="#i-archivo"/></svg>
+                      <span>Eco Subterráneo</span>
+                    </a>
+                    <div class="pip-desc">
+                      <div class="proyecto-img">[ SIN SEÑAL ]</div>
+                      <h3 class="proyecto-titulo">Eco Subterráneo</h3>
+                      <p>Juego cooperativo de terror en primera persona: el equipo explora instalaciones abandonadas y recolecta chatarra mientras evita criaturas.</p>
+                      <p class="proyecto-tags">Unity · C# · Multijugador</p>
+                      <div class="proyecto-enlaces">
+                        <a href="#">Ver proyecto</a>
+                        <a href="#">Repositorio</a>
+                      </div>
+                      <p class="proyecto-nota">* Proyecto de ejemplo</p>
+                    </div>
+                  </li>
+                  <li class="pip-item">
+                    <a class="pip-opcion" href="#panel-juegos">
+                      <svg class="icono"><use href="#i-archivo"/></svg>
+                      <span>Pixel Runner</span>
+                    </a>
+                    <div class="pip-desc">
+                      <div class="proyecto-img">[ SIN SEÑAL ]</div>
+                      <h3 class="proyecto-titulo">Pixel Runner</h3>
+                      <p>Plataformas 2D en pixel art con niveles generados por bloques y un sistema de puntuación por velocidad.</p>
+                      <p class="proyecto-tags">Godot · GDScript · Aseprite</p>
+                      <div class="proyecto-enlaces">
+                        <a href="#">Ver proyecto</a>
+                        <a href="#">Repositorio</a>
+                      </div>
+                      <p class="proyecto-nota">* Proyecto de ejemplo</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- ---- Multimedia ---- -->
+            <div class="cat-panel" id="panel-multimedia">
+              <div class="pip pip--proyectos">
+                <ul class="pip-lista">
+                  <li class="pip-item">
+                    <a class="pip-opcion" href="#panel-multimedia">
+                      <svg class="icono"><use href="#i-archivo"/></svg>
+                      <span>Museo Interactivo</span>
+                    </a>
+                    <div class="pip-desc">
+                      <div class="proyecto-img">[ SIN SEÑAL ]</div>
+                      <h3 class="proyecto-titulo">Museo Interactivo</h3>
+                      <p>Instalación con sensores de movimiento que proyecta contenido distinto según la posición de los visitantes.</p>
+                      <p class="proyecto-tags">TouchDesigner · Arduino · Proyección</p>
+                      <div class="proyecto-enlaces">
+                        <a href="#">Ver proyecto</a>
+                        <a href="#">Video</a>
+                      </div>
+                      <p class="proyecto-nota">* Proyecto de ejemplo</p>
+                    </div>
+                  </li>
+                  <li class="pip-item">
+                    <a class="pip-opcion" href="#panel-multimedia">
+                      <svg class="icono"><use href="#i-archivo"/></svg>
+                      <span>Mapping Sonoro</span>
+                    </a>
+                    <div class="pip-desc">
+                      <div class="proyecto-img">[ SIN SEÑAL ]</div>
+                      <h3 class="proyecto-titulo">Mapping Sonoro</h3>
+                      <p>Videomapping sobre fachada sincronizado con música en vivo, con visuales que reaccionan al audio.</p>
+                      <p class="proyecto-tags">Resolume · After Effects</p>
+                      <div class="proyecto-enlaces">
+                        <a href="#">Video</a>
+                      </div>
+                      <p class="proyecto-nota">* Proyecto de ejemplo</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- ---- VR / MR ---- -->
+            <div class="cat-panel" id="panel-vr">
+              <div class="pip pip--proyectos">
+                <ul class="pip-lista">
+                  <li class="pip-item">
+                    <a class="pip-opcion" href="#panel-vr">
+                      <svg class="icono"><use href="#i-archivo"/></svg>
+                      <span>Laboratorio Virtual</span>
+                    </a>
+                    <div class="pip-desc">
+                      <div class="proyecto-img">[ SIN SEÑAL ]</div>
+                      <h3 class="proyecto-titulo">Laboratorio Virtual</h3>
+                      <p>Experiencia de realidad virtual para practicar procedimientos de laboratorio con interacción de manos.</p>
+                      <p class="proyecto-tags">Unity · XR Interaction Toolkit · Meta Quest</p>
+                      <div class="proyecto-enlaces">
+                        <a href="#">Ver proyecto</a>
+                        <a href="#">Video</a>
+                      </div>
+                      <p class="proyecto-nota">* Proyecto de ejemplo</p>
+                    </div>
+                  </li>
+                  <li class="pip-item">
+                    <a class="pip-opcion" href="#panel-vr">
+                      <svg class="icono"><use href="#i-archivo"/></svg>
+                      <span>Espacio Mixto</span>
+                    </a>
+                    <div class="pip-desc">
+                      <div class="proyecto-img">[ SIN SEÑAL ]</div>
+                      <h3 class="proyecto-titulo">Espacio Mixto</h3>
+                      <p>Aplicación de realidad mixta para ubicar muebles virtuales a escala real dentro de una habitación.</p>
+                      <p class="proyecto-tags">Unity · Passthrough · Meta Quest 3</p>
+                      <div class="proyecto-enlaces">
+                        <a href="#">Ver proyecto</a>
+                      </div>
+                      <p class="proyecto-nota">* Proyecto de ejemplo</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+            <!-- ---- Modelado y animación 3D ---- -->
+            <div class="cat-panel" id="panel-3d">
+              <div class="pip pip--proyectos">
+                <ul class="pip-lista">
+                  <li class="pip-item">
+                    <a class="pip-opcion" href="#panel-3d">
+                      <svg class="icono"><use href="#i-archivo"/></svg>
+                      <span>Robot Explorador</span>
+                    </a>
+                    <div class="pip-desc">
+                      <div class="proyecto-img">[ SIN SEÑAL ]</div>
+                      <h3 class="proyecto-titulo">Robot Explorador</h3>
+                      <p>Modelado, texturizado y rig de un robot de exploración listo para animación y uso en motor de juego.</p>
+                      <p class="proyecto-tags">Blender · Substance Painter</p>
+                      <div class="proyecto-enlaces">
+                        <a href="#">ArtStation</a>
+                      </div>
+                      <p class="proyecto-nota">* Proyecto de ejemplo</p>
+                    </div>
+                  </li>
+                  <li class="pip-item">
+                    <a class="pip-opcion" href="#panel-3d">
+                      <svg class="icono"><use href="#i-archivo"/></svg>
+                      <span>Ciclo de Caminata</span>
+                    </a>
+                    <div class="pip-desc">
+                      <div class="proyecto-img">[ SIN SEÑAL ]</div>
+                      <h3 class="proyecto-titulo">Ciclo de Caminata</h3>
+                      <p>Animación de personaje con ciclos de caminata, carrera y salto, enfocada en peso y timing.</p>
+                      <p class="proyecto-tags">Maya · Blender</p>
+                      <div class="proyecto-enlaces">
+                        <a href="#">Video</a>
+                      </div>
+                      <p class="proyecto-nota">* Proyecto de ejemplo</p>
+                    </div>
+                  </li>
+                </ul>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <a class="volver" href="#menu">[ ◄ Menú ]</a>
+      </div>
+    </section>
+
+    <!-- ============ SOBRE MÍ ============ -->
+    <section id="sobre-mi" class="pantalla">
+      <div class="marco">
+        <h2 class="titulo-seccion">&gt; Sobre mí</h2>
+
+        <div class="sobre">
+          <div class="sobre__texto">
+            <p>Soy Ingeniero Multimedia y me dedico a crear experiencias interactivas: desde videojuegos y aplicaciones de realidad virtual y mixta hasta instalaciones multimedia, sitios web y contenido 3D.</p>
+            <p>Me interesa unir la parte técnica con la parte visual, y llevar cada idea desde el prototipo hasta algo que la gente pueda usar y disfrutar.</p>
+
+            <h3 class="subtitulo">Herramientas</h3>
+            <ul class="herramientas">
+              <li>Unity</li>
+              <li>Unreal Engine</li>
+              <li>Godot</li>
+              <li>Blender</li>
+              <li>Maya</li>
+              <li>Substance Painter</li>
+              <li>HTML / CSS</li>
+              <li>C#</li>
+              <li>Figma</li>
+            </ul>
+          </div>
+
+          <div class="sobre__stats">
+            <h3 class="subtitulo">S.K.I.L.L.S.</h3>
+            <!-- Cambia --nivel (1 a 10) para ajustar cada barra -->
+            <ul class="stats">
+              <li style="--nivel: 8"><span>Programación</span><span class="stats__barra"></span><span>8</span></li>
+              <li style="--nivel: 9"><span>Modelado 3D</span><span class="stats__barra"></span><span>9</span></li>
+              <li style="--nivel: 7"><span>Animación</span><span class="stats__barra"></span><span>7</span></li>
+              <li style="--nivel: 8"><span>Realidad XR</span><span class="stats__barra"></span><span>8</span></li>
+              <li style="--nivel: 6"><span>Diseño UI</span><span class="stats__barra"></span><span>6</span></li>
+              <li style="--nivel: 7"><span>Web</span><span class="stats__barra"></span><span>7</span></li>
+              <li style="--nivel: 5"><span>Audio</span><span class="stats__barra"></span><span>5</span></li>
+            </ul>
+          </div>
+        </div>
+
+        <a class="volver" href="#menu">[ ◄ Menú ]</a>
+      </div>
+    </section>
+
+    <!-- ============ CONTACTOS ============ -->
+    <section id="contactos" class="pantalla">
+      <div class="marco">
+        <h2 class="titulo-seccion">&gt; Contactos</h2>
+
+        <p class="contacto-intro">Canal abierto. ¿Tienes un proyecto en mente? Escríbeme.</p>
+
+        <ul class="contacto-lista">
+          <li><span>Email</span><a href="mailto:correo@ejemplo.com">correo@ejemplo.com</a></li>
+          <li><span>LinkedIn</span><a href="https://www.linkedin.com/in/usuario" target="_blank" rel="noopener">linkedin.com/in/usuario</a></li>
+          <li><span>GitHub</span><a href="https://github.com/usuario" target="_blank" rel="noopener">github.com/usuario</a></li>
+          <li><span>ArtStation</span><a href="https://www.artstation.com/usuario" target="_blank" rel="noopener">artstation.com/usuario</a></li>
+        </ul>
+
+        <p class="contacto-fin cursor">&gt; Fin de la transmisión</p>
+
+        <a class="volver" href="#menu">[ ◄ Menú ]</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="pie">
+    <p>© 2026 Sebastian Rivas Jimenez — Terminal v1.0</p>
+  </footer>
+
+</body>
+</html>

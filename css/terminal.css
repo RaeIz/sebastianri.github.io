@@ -1,0 +1,156 @@
+/* =========================================================
+   TERMINAL: filtro CRT de TV, brillo, cursor y marco
+   ========================================================= */
+
+/* ---------- Filtro CRT (capa fija sobre toda la página) ----------
+   .crt         → líneas de escaneo + máscara RGB + viñeta + esquinas curvas
+   .crt::before → barra de barrido que recorre la pantalla
+   .crt::after  → ruido / estática
+------------------------------------------------------------------- */
+.crt {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  border-radius: 2.5rem / 2rem;
+  background:
+    /* líneas de escaneo horizontales */
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0,
+      transparent 2px,
+      rgba(0, 0, 0, 0.3) 3px,
+      transparent 4px
+    ),
+    /* máscara de fósforo RGB (franjas verticales muy suaves) */
+    repeating-linear-gradient(
+      to right,
+      rgba(255, 0, 60, 0.035) 0 1px,
+      rgba(0, 255, 120, 0.025) 1px 2px,
+      rgba(0, 120, 255, 0.035) 2px 3px
+    ),
+    /* viñeta: bordes más oscuros, como un tubo curvo */
+    radial-gradient(ellipse at center, transparent 55%, rgba(0, 0, 0, 0.55) 90%, rgba(0, 0, 0, 0.85) 100%);
+  box-shadow:
+    inset 0 0 6rem rgba(0, 0, 0, 0.75),  /* sombra interna del vidrio */
+    0 0 0 4rem #050505;                  /* tapa las esquinas fuera de la curva */
+  animation: parpadeo 6s steps(1) infinite;
+}
+
+/* Barra de barrido */
+.crt::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: -30%;
+  height: 30%;
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    rgba(255, 255, 255, 0.035) 50%,
+    transparent
+  );
+  animation: barrido 8s linear infinite;
+}
+
+/* Estática */
+.crt::after {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  opacity: 0.07;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  animation: estatica 0.4s steps(4) infinite;
+}
+
+@keyframes parpadeo {
+  0%, 100% { opacity: 1; }
+  23%      { opacity: 0.94; }
+  24%      { opacity: 1; }
+  61%      { opacity: 0.9; }
+  62%      { opacity: 1; }
+  88%      { opacity: 0.96; }
+}
+
+@keyframes barrido {
+  to { transform: translateY(440%); }
+}
+
+@keyframes estatica {
+  0%   { transform: translate(0, 0); }
+  25%  { transform: translate(-5%, 3%); }
+  50%  { transform: translate(4%, -4%); }
+  75%  { transform: translate(-3%, -2%); }
+  100% { transform: translate(2%, 5%); }
+}
+
+/* Encendido de TV al cargar: una línea que se abre a pantalla completa */
+main,
+.barra-superior {
+  animation: encendido 0.9s ease-out both;
+}
+
+@keyframes encendido {
+  0%   { transform: scale(1, 0.004); filter: brightness(4); opacity: 0; }
+  35%  { transform: scale(1, 0.004); filter: brightness(4); opacity: 1; }
+  60%  { transform: scale(1, 1.03);  filter: brightness(1.8); }
+  100% { transform: scale(1, 1);     filter: brightness(1); }
+}
+
+/* ---------- Texto con resplandor ---------- */
+.brillo {
+  color: var(--acento);
+  text-shadow: var(--brillo);
+}
+
+/* Cursor parpadeante al final de un texto */
+.cursor::after {
+  content: "_";
+  margin-left: 0.15em;
+  animation: cursor 1s steps(1) infinite;
+}
+
+@keyframes cursor {
+  50% { opacity: 0; }
+}
+
+/* ---------- Marco de pantalla (líneas punteadas con esquinas) ---------- */
+.marco {
+  position: relative;
+  width: 100%;
+  max-width: var(--ancho-max);
+  margin: 0 auto;
+  padding: 2.5rem;
+  border-top: 2px dotted var(--acento-tenue);
+  border-bottom: 2px dotted var(--acento-tenue);
+}
+
+.marco::before {
+  content: "";
+  position: absolute;
+  inset: -2px 0;
+  pointer-events: none;
+  background:
+    linear-gradient(var(--acento-tenue), var(--acento-tenue)) left top / 2px 1.25rem,
+    linear-gradient(var(--acento-tenue), var(--acento-tenue)) right top / 2px 1.25rem,
+    linear-gradient(var(--acento-tenue), var(--acento-tenue)) left bottom / 2px 1.25rem,
+    linear-gradient(var(--acento-tenue), var(--acento-tenue)) right bottom / 2px 1.25rem;
+  background-repeat: no-repeat;
+}
+
+/* ---------- Sin animaciones si el usuario lo prefiere ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .crt,
+  .crt::before,
+  .crt::after,
+  .cursor::after,
+  main,
+  .barra-superior {
+    animation: none;
+  }
+
+  .crt::before {
+    display: none;
+  }
+}

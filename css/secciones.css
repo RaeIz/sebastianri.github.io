@@ -1,0 +1,606 @@
+/* =========================================================
+   SECCIONES: barra superior, inicio, menú, proyectos,
+   sobre mí, contactos y pie
+   ========================================================= */
+
+/* ---------- Barra superior ---------- */
+.barra-superior {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  height: var(--alto-barra);
+  background: rgba(10, 10, 10, 0.94);
+  border-bottom: 2px dotted var(--acento-tenue);
+}
+
+.tabs {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: var(--ancho-max);
+  height: 100%;
+  margin: 0 auto;
+  padding: 0 1.5rem;
+}
+
+.tabs-derecha {
+  display: flex;
+  gap: 0.25rem;
+}
+
+.tab {
+  padding: 0 0.8rem;
+  border: 2px solid transparent;
+  border-bottom: none;
+  color: var(--acento);
+  font-family: var(--fuente-terminal);
+  font-size: 1.6rem;
+  line-height: 1.5;
+  text-decoration: none;
+  text-transform: uppercase;
+  text-shadow: var(--brillo);
+  white-space: nowrap;
+}
+
+.tab--inicio {
+  border-color: var(--acento);
+}
+
+.tab:hover,
+.tab:focus-visible {
+  background: var(--acento);
+  color: var(--negro);
+  text-shadow: none;
+}
+
+/* ---------- Estructura común de cada sección ---------- */
+.pantalla {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: calc(100vh - var(--alto-barra));
+  min-height: calc(100svh - var(--alto-barra));
+  padding: 3rem 1.5rem;
+  scroll-margin-top: var(--alto-barra);
+}
+
+.titulo-seccion {
+  margin-bottom: 1.5rem;
+  color: var(--acento);
+  font-family: var(--fuente-terminal);
+  font-size: clamp(2.5rem, 6vw, 4rem);
+  font-weight: normal;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: var(--brillo);
+}
+
+.subtitulo {
+  margin: 2rem 0 1rem;
+  color: var(--acento);
+  font-family: var(--fuente-terminal);
+  font-size: 1.8rem;
+  font-weight: normal;
+  text-transform: uppercase;
+  text-shadow: var(--brillo);
+}
+
+.volver {
+  display: inline-block;
+  margin-top: 2rem;
+  color: var(--acento);
+  font-family: var(--fuente-terminal);
+  font-size: 1.5rem;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.volver:hover,
+.volver:focus-visible {
+  background: var(--acento);
+  color: var(--negro);
+}
+
+/* ---------- Inicio ---------- */
+.inicio {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  align-items: center;
+  gap: 3rem;
+}
+
+.inicio__prompt {
+  margin-bottom: 1rem;
+  color: var(--gris);
+  font-family: var(--fuente-terminal);
+  font-size: 1.4rem;
+}
+
+.inicio__nombre {
+  color: var(--acento);
+  font-family: var(--fuente-terminal);
+  font-size: clamp(4rem, 10vw, 8rem);
+  font-weight: normal;
+  line-height: 0.85;
+  text-transform: uppercase;
+  text-shadow: var(--brillo);
+}
+
+.inicio__apellido {
+  display: block;
+  color: var(--blanco);
+  font-size: 0.55em;
+  text-shadow: none;
+}
+
+.inicio__lema {
+  margin-top: 2.5rem;
+  color: var(--blanco);
+  font-family: var(--fuente-terminal);
+  font-size: clamp(2rem, 4.5vw, 3.4rem);
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.inicio__lado {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  text-align: center;
+}
+
+.foto {
+  position: relative;
+  width: min(100%, 340px);
+  padding: 0.5rem;
+  border: 2px solid var(--acento);
+  background: var(--negro-2);
+}
+
+.foto img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.15) brightness(0.9);
+}
+
+/* Líneas de escaneo sobre la foto */
+.foto::after {
+  content: "";
+  position: absolute;
+  inset: 0.5rem 0.5rem 2.3rem;
+  background: repeating-linear-gradient(to bottom, transparent 0 2px, rgba(0, 0, 0, 0.35) 2px 3px);
+  pointer-events: none;
+}
+
+.foto figcaption {
+  padding-top: 0.4rem;
+  color: var(--acento);
+  font-family: var(--fuente-terminal);
+  font-size: 1.2rem;
+}
+
+.inicio__rol {
+  font-family: var(--fuente-terminal);
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.inicio__frase {
+  max-width: 34ch;
+  color: var(--blanco);
+}
+
+.flecha {
+  grid-column: 1 / -1;
+  justify-self: center;
+  color: var(--acento);
+  font-size: 2.5rem;
+  animation: rebote 2s ease-in-out infinite;
+}
+
+.flecha:hover {
+  color: var(--acento-brillo);
+}
+
+@keyframes rebote {
+  50% { transform: translateY(8px); }
+}
+
+/* ---------- Menú estilo Pip-Boy ---------- */
+.pip-cabecera {
+  display: flex;
+  align-items: flex-end;
+  gap: 1.5rem;
+  margin-bottom: 1.5rem;
+  padding: 0 0.5rem;
+  border-bottom: 2px solid var(--acento);
+  color: var(--acento-tenue);
+  font-family: var(--fuente-terminal);
+  font-size: 1.5rem;
+  text-transform: uppercase;
+}
+
+.pip-cabecera .activo {
+  padding: 0 0.6rem;
+  border: 2px solid var(--acento);
+  border-bottom: none;
+  color: var(--acento);
+  text-shadow: var(--brillo);
+}
+
+/* Lista a la izquierda, panel de descripción a la derecha */
+.pip {
+  position: relative;
+  min-height: var(--alto-pip, 18rem);
+}
+
+.pip--proyectos {
+  --alto-pip: 32rem;
+}
+
+.pip-lista {
+  width: 50%;
+}
+
+.pip-opcion {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.3rem 0.75rem;
+  color: var(--acento);
+  font-family: var(--fuente-terminal);
+  font-size: 1.8rem;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+  text-shadow: var(--brillo);
+}
+
+.pip-valor {
+  margin-left: auto;
+}
+
+.pip-desc {
+  display: none;
+  flex-direction: column;
+  gap: 1rem;
+  color: var(--blanco);
+}
+
+.pip-desc__icono {
+  width: 7rem;
+  height: 7rem;
+  color: var(--acento);
+  filter: drop-shadow(0 0 6px rgba(255, 255, 255, 0.5));
+}
+
+/* Selección y panel: solo en pantallas con espacio para dos columnas */
+@media (min-width: 761px) {
+  .pip-desc {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 50%;
+    padding-left: 2.5rem;
+    overflow-y: auto;
+  }
+
+  /* Opción resaltada: la que tiene el mouse o el foco; si ninguna, la primera */
+  .pip-item:hover > .pip-opcion,
+  .pip-item:focus-within > .pip-opcion,
+  .pip-lista:not(:hover):not(:focus-within) > .pip-item:first-child > .pip-opcion {
+    background: var(--acento);
+    color: var(--negro);
+    text-shadow: none;
+  }
+
+  .pip-item:hover > .pip-desc,
+  .pip-item:focus-within > .pip-desc,
+  .pip-lista:not(:hover):not(:focus-within) > .pip-item:first-child > .pip-desc {
+    display: flex;
+  }
+}
+
+/* ---------- Proyectos ---------- */
+.cat-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid var(--acento);
+}
+
+.cat-tabs label {
+  padding: 0 0.75rem;
+  border: 2px solid transparent;
+  border-bottom: none;
+  color: var(--acento-tenue);
+  font-family: var(--fuente-terminal);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+.cat-tabs label:hover {
+  color: var(--acento);
+}
+
+/* Pestaña activa */
+#cat-juegos:checked ~ .cat-tabs [for="cat-juegos"],
+#cat-multimedia:checked ~ .cat-tabs [for="cat-multimedia"],
+#cat-vr:checked ~ .cat-tabs [for="cat-vr"],
+#cat-3d:checked ~ .cat-tabs [for="cat-3d"] {
+  border-color: var(--acento);
+  color: var(--acento);
+  text-shadow: var(--brillo);
+}
+
+/* Foco con teclado (flechas izquierda/derecha cambian de pestaña) */
+#cat-juegos:focus-visible ~ .cat-tabs [for="cat-juegos"],
+#cat-multimedia:focus-visible ~ .cat-tabs [for="cat-multimedia"],
+#cat-vr:focus-visible ~ .cat-tabs [for="cat-vr"],
+#cat-3d:focus-visible ~ .cat-tabs [for="cat-3d"] {
+  outline: 2px dashed var(--acento-brillo);
+  outline-offset: 2px;
+}
+
+/* Panel visible según la pestaña */
+.cat-panel {
+  display: none;
+}
+
+#cat-juegos:checked ~ .cat-paneles #panel-juegos,
+#cat-multimedia:checked ~ .cat-paneles #panel-multimedia,
+#cat-vr:checked ~ .cat-paneles #panel-vr,
+#cat-3d:checked ~ .cat-paneles #panel-3d {
+  display: block;
+}
+
+/* Imagen del proyecto (por ahora un marcador "sin señal") */
+.proyecto-img {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 13rem;
+  flex-shrink: 0;
+  border: 2px dashed var(--acento-tenue);
+  background:
+    repeating-linear-gradient(to bottom, transparent 0 3px, rgba(255, 255, 255, 0.06) 3px 4px),
+    var(--negro-2);
+  color: var(--acento-tenue);
+  font-family: var(--fuente-terminal);
+  font-size: 1.6rem;
+}
+
+/* Cuando tengas imágenes reales: <img class="proyecto-img" src="assets/proyectos/..." alt="..."> */
+img.proyecto-img {
+  object-fit: cover;
+  border-style: solid;
+}
+
+.proyecto-titulo {
+  color: var(--acento);
+  font-family: var(--fuente-terminal);
+  font-size: 2.2rem;
+  font-weight: normal;
+  line-height: 1;
+  text-transform: uppercase;
+  text-shadow: var(--brillo);
+}
+
+.proyecto-tags {
+  color: var(--gris);
+  font-size: 0.9rem;
+}
+
+.proyecto-enlaces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.proyecto-enlaces a {
+  padding: 0 0.75rem;
+  border: 2px solid var(--acento);
+  color: var(--acento);
+  font-family: var(--fuente-terminal);
+  font-size: 1.4rem;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.proyecto-enlaces a:hover,
+.proyecto-enlaces a:focus-visible {
+  background: var(--acento);
+  color: var(--negro);
+}
+
+.proyecto-nota {
+  color: var(--acento-tenue);
+  font-size: 0.8rem;
+}
+
+/* ---------- Sobre mí ---------- */
+.sobre {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  gap: 3rem;
+}
+
+.sobre__texto p + p {
+  margin-top: 1rem;
+}
+
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.herramientas li {
+  padding: 0 0.6rem;
+  border: 1px solid var(--acento-tenue);
+  color: var(--blanco);
+  font-family: var(--fuente-terminal);
+  font-size: 1.3rem;
+}
+
+.stats li {
+  display: grid;
+  grid-template-columns: 12ch 1fr 2ch;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.2rem 0;
+  color: var(--acento);
+  font-family: var(--fuente-terminal);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+}
+
+.stats li > span:last-child {
+  text-align: right;
+}
+
+.stats__barra {
+  height: 0.75rem;
+  background: linear-gradient(
+    to right,
+    var(--acento) calc(var(--nivel) * 10%),
+    var(--acento-oscuro) 0
+  );
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.25);
+}
+
+/* ---------- Contactos ---------- */
+.contacto-intro {
+  margin-bottom: 2rem;
+  color: var(--blanco);
+}
+
+.contacto-lista li {
+  display: grid;
+  grid-template-columns: 14ch 1fr;
+  gap: 1rem;
+  padding: 0.4rem 0;
+  border-bottom: 1px dotted var(--acento-tenue);
+  font-family: var(--fuente-terminal);
+  font-size: 1.7rem;
+}
+
+.contacto-lista span {
+  color: var(--acento);
+  text-transform: uppercase;
+  text-shadow: var(--brillo);
+}
+
+.contacto-lista span::before {
+  content: "> ";
+}
+
+.contacto-lista a {
+  color: var(--blanco);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.contacto-lista a:hover,
+.contacto-lista a:focus-visible {
+  background: var(--acento);
+  color: var(--negro);
+}
+
+.contacto-fin {
+  margin-top: 2rem;
+  color: var(--acento);
+  font-family: var(--fuente-terminal);
+  font-size: 1.6rem;
+  text-transform: uppercase;
+}
+
+/* ---------- Pie ---------- */
+.pie {
+  padding: 2rem 1.5rem;
+  color: var(--acento-tenue);
+  font-family: var(--fuente-terminal);
+  font-size: 1.2rem;
+  text-align: center;
+  text-transform: uppercase;
+}
+
+/* ---------- Pantallas pequeñas ---------- */
+@media (max-width: 760px) {
+  :root {
+    --alto-barra: 3rem;
+  }
+
+  .tabs {
+    padding: 0 0.75rem;
+    overflow-x: auto;
+  }
+
+  .tab {
+    font-size: 1.3rem;
+    padding: 0 0.5rem;
+  }
+
+  .pantalla {
+    padding: 2rem 1rem;
+  }
+
+  .marco {
+    padding: 1.75rem 1.25rem;
+  }
+
+  .inicio,
+  .sobre {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .pip,
+  .pip--proyectos {
+    min-height: 0;
+  }
+
+  .pip-lista {
+    width: 100%;
+  }
+
+  /* En móvil cada proyecto se muestra como ficha completa */
+  .pip--proyectos .pip-item + .pip-item {
+    margin-top: 2rem;
+  }
+
+  .pip--proyectos .pip-opcion {
+    background: var(--acento);
+    color: var(--negro);
+    text-shadow: none;
+  }
+
+  .pip--proyectos .pip-desc {
+    display: flex;
+    padding-top: 1rem;
+  }
+
+
+  .stats li {
+    grid-template-columns: 10ch 1fr 2ch;
+    font-size: 1.4rem;
+  }
+
+  .contacto-lista li {
+    grid-template-columns: 1fr;
+    gap: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flecha {
+    animation: none;
+  }
+}
